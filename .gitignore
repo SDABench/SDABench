@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+outputs/
+.venv/
+*.egg-info/
+# Data, questions and answer keys are distributed on Hugging Face
+/sda_synth/
+/sda_real/

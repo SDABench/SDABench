@@ -1,0 +1,9 @@
+# SDABench evaluation dependencies. Python >= 3.8 (tested on 3.8 and 3.13).
+# Statistics such as p-values can differ in the last digits across major
+# scipy / statsmodels versions.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+statsmodels>=0.14
+sympy>=1.12
+scikit-learn>=1.3

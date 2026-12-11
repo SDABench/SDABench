@@ -1,0 +1,62 @@
+SDABench License
+================
+
+SDABench is a composite artifact. Different components carry different licenses.
+
+1. Evaluation code  (sdabench/, evaluate.py, configs/, tests/)
+   ------------------------------------------------------------
+   Licensed under the MIT License.
+
+   Copyright (c) 2026 The SDABench Authors
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+2. SDA-Synth  (sda_synth/)
+   -----------------------
+   Synthetic datasets, questions, and answer keys are released under the
+   Creative Commons Attribution 4.0 International License (CC BY 4.0).
+   The rows are generated for evaluation and are not measurements from any real
+   study, sensor deployment, agency release, or laboratory run.
+
+3. SDA-Real  (sda_real/)
+   ---------------------
+   SDA-Real re-curates publicly available scientific datasets and benchmarks.
+   Questions and answer keys authored for SDABench are released under CC BY 4.0,
+   but the underlying data files inherit the licenses and terms of their upstream
+   sources. Because those sources include non-commercial licenses, SDA-Real as a
+   whole is provided for NON-COMMERCIAL RESEARCH USE ONLY, with attribution.
+
+   Upstream sources and their licenses (dataset inventory in
+   sda_real/metadata/dataset_sources.json; per-source license terms below):
+
+     - QRData                 CC BY-NC 4.0
+     - DiscoveryBench         Open Data Commons Attribution (ODC-By)
+     - KramaBench             no repository license declared (underlying env002 NOAA &
+                              phys005 NASA OMNI2 records are US federal public domain)
+     - ScienceAgentBench      CC BY 4.0 (task-specific licenses noted upstream)
+     - LLM-SRBench            MIT
+     - SciTS                  per upstream dataset (seed design reference; no tables redistributed)
+     - BLADE                  per upstream repository (seed design reference; no tables redistributed)
+
+   Users of SDA-Real must comply with the most restrictive applicable upstream
+   license for each dataset they use, and cite the original sources.
+
+   Takedown notice: If any rights holder objects to the redistribution of a
+   specific upstream data file in SDA-Real, please contact the SDABench authors
+   or open an issue in the repository and the file will be promptly removed.
