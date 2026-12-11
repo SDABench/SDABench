@@ -28,7 +28,7 @@ hf download SDABench/SDA-Synth --repo-type dataset --local-dir sda_synth
 hf download SDABench/SDA-Real --repo-type dataset --local-dir sda_real
 ```
 
-Set `LLM_API_KEY` (any OpenAI-compatible chat-completions endpoint) and run:
+Set `LLM_API_KEY` and run:
 
 ```bash
 # SDA-Synth OEQ (use --sample-per-task -1 for full test split; --dry-run to verify setup)
@@ -43,12 +43,6 @@ python evaluate.py --config configs/default_eval.json --model gpt-4o \
 ```
 
 Run tests: `python -m unittest discover -s tests`.
-
-> **Note:** Model-generated Python runs locally; use a container or VM for live evaluations.
-
-## Scoring
-
-Only the final `answer` is scored. MCQ checks exact option label (`A`–`D`). OEQ uses deterministic validators (5% relative tolerance for numeric/sequence outputs; displayed precision for inferential statistics and causal effects; numerical equivalence on held-out grids for symbolic laws), with an optional GPT-4o textual fallback (`--no-llm-evaluator` disables it). See the [paper](https://arxiv.org/pdf/2607.11079) for details.
 
 ## License
 
