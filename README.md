@@ -1,5 +1,5 @@
 <h1 align="center">SDABench</h1>
-<p align="center"><strong>A Capability-Oriented Benchmark for Scientific Data Analysis</strong></p>
+<p align="center"><strong>Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists</strong></p>
 <p align="center">
   <a href="https://arxiv.org/pdf/2607.11079"><img src="https://img.shields.io/badge/Paper-arXiv:2607.11079-B31B1B" alt="Paper"></a>
   <a href="https://huggingface.co/datasets/SDABench/SDA-Synth"><img src="https://img.shields.io/badge/Dataset-SDA--Synth-326C83" alt="SDA-Synth"></a>
@@ -58,7 +58,7 @@ Code: MIT. `SDA-Synth` and SDABench-authored questions/keys: CC BY 4.0. `SDA-Rea
 
 ```bibtex
 @article{sdabench2026,
-  title   = {SDABench: A Capability-Oriented Benchmark for Scientific Data Analysis},
+  title   = {Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists},
   author  = {The SDABench Authors},
   journal = {arXiv preprint arXiv:2607.11079},
   year    = {2026},
