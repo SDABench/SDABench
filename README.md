@@ -1,6 +1,7 @@
 <h1 align="center">SDABench</h1>
 <p align="center"><strong>Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists</strong></p>
 <p align="center">
+  <a href="https://sdabench.github.io/SDABench/"><img src="https://img.shields.io/badge/Website-SDABench-3555B6" alt="SDABench website"></a>
   <a href="https://arxiv.org/pdf/2607.11079"><img src="https://img.shields.io/badge/Paper-arXiv:2607.11079-B31B1B" alt="Paper"></a>
   <a href="https://huggingface.co/datasets/SDABench/SDA-Synth"><img src="https://img.shields.io/badge/Dataset-SDA--Synth-326C83" alt="SDA-Synth"></a>
   <a href="https://huggingface.co/datasets/SDABench/SDA-Real"><img src="https://img.shields.io/badge/Dataset-SDA--Real-326C83" alt="SDA-Real"></a>
