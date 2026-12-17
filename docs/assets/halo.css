@@ -1,0 +1,172 @@
+/* Keep the header, footer and tab on the same logo, including the WebGL fallback. */
+.nav .brand i,footer .brand i{background-image:url("../favicon.svg?v=986ed4bc")}
+
+/* Halo theme: one neutral ground, one blue, glass only on the floating layer.
+   Every rule is scoped to html.halo, so removing the class restores the original page. */
+html.halo{--serif:DM,system-ui,sans-serif;--ink:#1d1d1f;--muted:#6e6e73;--blue:#2457d6;--line:#0000001a;--pale:#f5f5f7;--ground:#f5f5f7;background:var(--ground)}
+html.halo body{position:relative;display:flow-root;background:var(--ground)}
+html.halo #root{position:relative;z-index:2;pointer-events:none}
+html.halo :is(.nav,.authors,.actions,.lab,.facts,main>section,footer,dialog){pointer-events:auto}
+html.halo :is(h1,h2,h3){letter-spacing:-.04em;font-weight:620}
+html.halo em{font-style:normal;font-weight:inherit;color:inherit}
+html.halo :is(.tone0,.tone1,.tone2,.tone3,.tone4,.tone5){--tone:#86868b}
+html.halo [aria-pressed=true] .glyph,html.halo .glyph[class*=tone]:is([aria-pressed=true] *){--tone:var(--blue)}
+
+/* floating layer: glass */
+html.halo .nav{top:12px;width:min(93%,1096px);margin:12px auto 0;border:0;border-radius:99px;background:linear-gradient(#ffffffa6,#ffffff73);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 0 0 .5px #0000001a,inset 0 1px 1px #fff,inset 0 -1px 1px #ffffffb3,0 10px 30px -14px #00000026}
+html.halo .nav .wrap{width:100%;min-height:52px;padding:0 24px 0 20px}
+html.halo .brand{font-weight:700}
+html.halo .brand span{background:none;color:var(--muted);padding:4px 2px}
+html.halo .links a{padding:15px 0;color:#424245}
+html.halo .links a:is([aria-current],:hover){color:#000}
+html.halo .links a[aria-current]::after{background:#000;bottom:8px;left:50%;right:auto;width:4px;height:4px;margin-left:-2px}
+
+/* opening */
+#halo{position:absolute;inset:0 0 auto;z-index:1;color:#1d1d1f;pointer-events:none}
+#halo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.haloPane{position:absolute;pointer-events:auto}
+.haloText{position:absolute;inset:44px auto 40px 52px;width:36%;display:flex;flex-direction:column;align-items:flex-start}
+.haloText h2{font-size:clamp(30px,3.1vw,44px);line-height:1.05}
+.haloText p{margin:12px 0 0;font-size:18px;line-height:1.4;color:#6e6e73;text-wrap:balance}
+.haloText strong{margin-top:auto;font-size:clamp(44px,5vw,72px);font-weight:620;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}
+.haloText small{margin-top:12px;font-size:14px;line-height:1.45;color:#6e6e73}
+.haloTabs{position:absolute;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;pointer-events:auto}
+.haloTabs button{padding:9px 8px 10px;border-radius:18px;text-align:center;color:#6e6e73}
+.haloTabs :is(span,b){display:block;line-height:1.35}
+.haloTabs span{font-size:13px}
+.haloTabs b{font-size:17px;font-weight:620;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.haloTabs button:hover{color:#1d1d1f}
+.haloTabs button[aria-pressed=true]{background:#fff;color:#1d1d1f;box-shadow:0 6px 18px -10px #00000038}
+.haloTabs button:focus-visible{outline:2px solid #1d1d1f;outline-offset:2px}
+#halo[data-low=true] .haloText{inset:22px auto 20px 34px;width:40%}
+#halo[data-low=true] .haloText h2{font-size:28px}
+#halo[data-low=true] .haloText p{margin-top:6px;font-size:15px}
+#halo[data-low=true] .haloText strong{font-size:42px}
+#halo[data-low=true] .haloText small{margin-top:6px;font-size:12.5px}
+html.halo .intro{display:grid;grid-template:1fr auto auto/1.25fr 1fr;column-gap:48px;min-height:calc(100svh - 64px);margin-bottom:40px;padding:0 0 40px;text-align:left}
+html.halo .intro h1{grid-area:2/1;align-self:end;font-size:clamp(36px,4.15vw,60px);line-height:1.04;letter-spacing:-.05em}
+html.halo .intro h1 em{display:block}
+html.halo .intro>p{grid-area:3/1;margin:18px 0 0;font-size:clamp(16px,1.4vw,20px);font-weight:500;color:var(--muted)}
+html.halo .intro>p strong{color:var(--ink)}
+html.halo .intro .authors{grid-area:2/2;align-self:end}
+html.halo .authors div{justify-content:flex-start}
+html.halo .authors p{text-wrap:pretty}
+html.halo .intro .actions{grid-area:3/2;justify-content:flex-start;margin-top:18px}
+html.halo .btn{background:#fff;border-color:#0000;transition:background .2s,transform .2s}
+html.halo .btn:hover{border-color:#0000;background:#e8e8ed;transform:none;box-shadow:none}
+html.halo .btn:active{transform:scale(.97)}
+html.halo .btn.primary{background:#1d1d1f}
+html.halo .btn.primary:hover{background:#424245}
+
+/* content layer: plain white on grey, no glass */
+html.halo :is(.lab,.scoreboard,article,.diagnostic){background:#fff;border:0;border-radius:28px;box-shadow:none}
+html.halo .lab{padding:18px 20px 24px}
+html.halo :is(.figure,.errPlot){background:var(--ground);border:0;border-radius:20px;box-shadow:none}
+html.halo .task:hover{background:var(--ground)}
+html.halo .task[aria-pressed=true]{background:var(--ground);box-shadow:none}
+html.halo .errorTypes button[aria-pressed=true]{background:var(--ground);box-shadow:none}
+html.halo .errorTypes button:hover{background:var(--ground)}
+html.halo :is(.band,#findings){background:none;border:0}
+html.halo .facts{border:0}
+html.halo .facts strong{font-weight:620}
+html.halo .toolbar{background:none}
+html.halo .switch{background:#e8e8ed}
+html.halo .errRows>div>div{background:#e3e3e8}
+html.halo .collections article p{color:var(--muted)}
+html.halo .track{background:#c9d5f5}
+html.halo .collections .track i{background:var(--blue)}
+html.halo .chatReply div{background:#fff!important;border:0;border-radius:24px 24px 24px 6px;box-shadow:none}
+html.halo .chatReply strong{color:var(--ink)}
+html.halo footer{width:min(93%,1096px);margin:0 auto 20px;border-radius:28px;background:#1d1d1f}
+html.halo footer .wrap{width:min(92%,1000px)}
+html.halo dialog{border-radius:28px}
+
+@media (width<800px){
+  html.halo .nav{border-radius:24px}
+  html.halo .nav .wrap{padding:9px 16px 2px}
+  html.halo .links a{padding:7px 0 11px}
+  html.halo .links a[aria-current]::after{bottom:3px}
+  html.halo .intro{display:flex;flex-direction:column;min-height:calc(100svh - 92px);padding-bottom:22px}
+  html.halo .intro h1{margin-top:auto;align-self:auto;font-size:clamp(31px,8.9vw,58px)}
+  html.halo .intro>p{margin:12px 0 16px;max-width:none;font-size:16px}
+  html.halo .intro .authors{align-self:auto}
+  html.halo .institutions{padding-left:0}
+  html.halo .intro .actions{margin:12px 0 0;max-width:none}
+  html.halo .links{scrollbar-width:none}
+  html.halo .links::-webkit-scrollbar{display:none}
+  #halo .haloText{inset:20px 22px 18px;width:auto}
+  #halo .haloText h2{font-size:25px}
+  #halo .haloText p{margin-top:5px;font-size:14px}
+  #halo .haloText strong{position:absolute;right:0;top:0;margin:0;font-size:25px;letter-spacing:-.04em;line-height:1.05}
+  #halo .haloText small{margin-top:auto;font-size:12px}
+  .haloTabs{grid-template-columns:repeat(3,1fr);gap:4px}
+  .haloTabs button{padding:6px 4px;border-radius:14px}
+  .haloTabs span{font-size:12px}
+  .haloTabs b{font-size:14.5px}
+}
+
+/* results: column chart */
+.cols{display:none}
+.scoreboard.charting>:not(.toolbar,.cols){display:none}
+.scoreboard.charting .cols{display:block;padding:6px 28px 26px}
+.cols{--c:#2457d6;--o:#86a8f5;--f:#85858c}
+.colsTop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:8px 0 22px}
+.colsPick{display:flex;flex-wrap:wrap;gap:2px;margin-left:-12px}
+.colsPick button{padding:7px 12px;border-radius:99px;font-size:14px;font-weight:550;color:#6e6e73}
+.colsPick button:hover{color:#1d1d1f}
+.colsPick button[aria-pressed=true]{background:#f0f0f3;color:#1d1d1f}
+.colsKey{display:flex;gap:16px;margin:0;font-size:13px;color:#6e6e73}
+.colsKey span{white-space:nowrap;display:flex;align-items:center;gap:6px}
+.colsKey i{width:10px;height:10px;border-radius:3px}
+.colsPlot{position:relative;--h:340px}
+.colsGrid span{position:absolute;left:0;right:0;top:calc(var(--h)*(1 - var(--at)/100) + 24px);height:0;border-top:1px solid #ececf0;font-size:12px;line-height:0;color:#86868b;font-variant-numeric:tabular-nums}
+.colsGrid span{text-indent:0;padding-top:9px}
+.colsGrid span:last-child{border-color:#c7c7cc;color:#0000}
+.cols ol{position:relative;display:grid;grid-template-columns:repeat(14,1fr);margin:0;padding:24px 0 0 34px;list-style:none}
+.cols li{min-width:0;text-align:center;outline:0;border-radius:12px}
+.cols li>div{position:relative;height:var(--h)}
+.cols li i{position:absolute;bottom:0;left:50%;width:min(58%,40px);height:calc(var(--v)*1%);margin-left:max(-29%,-20px);border-radius:8px 8px 0 0;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.cols li b{position:absolute;left:0;right:0;bottom:calc(var(--v)*1% + 6px);font-size:13px;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;transition:bottom .6s cubic-bezier(.2,.8,.2,1)}
+.cols li>span{display:block;padding:10px 3px 0;font-size:12px;line-height:1.3;color:#424245;text-wrap:balance}
+.cols .c i,.colsKey .c{background:var(--c)}
+.cols .o i,.colsKey .o{background:var(--o)}
+.cols .f i,.colsKey .f{background:var(--f)}
+.cols .first b,.cols .first>span{font-weight:700;color:#000}
+.cols li i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;transition:opacity .2s}
+.cols ol:has(li:is(:hover,:focus-visible)) li:not(:hover,:focus-visible) i::after{opacity:.6}
+.cols li:focus-visible{box-shadow:0 0 0 2px var(--c)}
+.cols.wait li i{height:0}
+.cols.wait li b{opacity:0}
+.colsTip{position:absolute;z-index:3;left:0;top:0;width:290px;padding:16px 18px;border-radius:20px;pointer-events:none;background:#ffffffb8;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 0 0 .5px #0000001f,inset 0 1px 1px #fff,0 18px 44px -16px #00000040;color:#1d1d1f}
+.colsTip b,.colsTip small{display:block}
+.colsTip b{font-size:14px;line-height:1.3}
+.colsTip small{margin:2px 0 8px;font-size:12px;color:#6e6e73}
+.colsTip div{display:grid;grid-template-columns:82px 1fr 52px;align-items:center;gap:8px;font-size:12.5px;line-height:1.75;color:#424245}
+.colsTip div span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.colsTip .on{font-weight:700;color:#000}
+.colsTip em{height:5px;border-radius:3px;background:#0000000f}
+.colsTip em i{display:block;height:100%;border-radius:3px;background:#2457d6}
+/* the page's own two-model comparison: same two blues */
+html.halo .choose i,html.halo .bars div{background:#2457d6}
+html.halo .choose label+label i,html.halo .bars div+div{background:#86a8f5}
+html.halo .duo span,html.halo .duo span:last-child{color:var(--ink)}
+html.halo .errRows i{background:#86a8f5}
+html.halo .errRows .peak i{background:#2457d6}
+@media (width<800px){
+  .scoreboard.charting .cols{padding:4px 16px 18px}
+  .colsPick{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 8px;scrollbar-width:none;max-width:calc(100% + 32px)}
+  .colsPick::-webkit-scrollbar{display:none}
+  .colsTop{padding-bottom:12px}
+  .colsKey{gap:14px;font-size:12.5px}
+  .colsGrid{display:none}
+  .cols ol{display:block;padding:0}
+  .cols li{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:10px;min-height:38px;text-align:left}
+  .cols li>div{grid-area:1/2;height:16px;margin-right:46px}
+  .cols li i{left:0;margin:0;height:100%;width:calc(var(--v)*1%);border-radius:0 5px 5px 0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .cols li b{left:calc(var(--v)*1% + 6px);right:auto;bottom:auto;top:50%;transform:translateY(-50%);line-height:1;transition:none}
+  .cols li>span{padding:0;text-wrap:wrap}
+  .cols.wait li i{height:100%;width:0}
+}
+@media (prefers-reduced-motion:reduce){.cols li :is(i,b){transition:none}}
