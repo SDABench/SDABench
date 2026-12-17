@@ -81,6 +81,11 @@ html.halo .chatReply div{background:#fff!important;border:0;border-radius:24px 2
 html.halo .chatReply strong{color:var(--ink)}
 html.halo footer{width:min(93%,1096px);margin:0 auto 20px;border-radius:28px;background:#1d1d1f}
 html.halo footer .wrap{width:min(92%,1000px)}
+footer#citation .btn{color:#fff;background:transparent;border-color:#929297}
+footer#citation .btn:hover{background:#38383b;border-color:#fff}
+footer#citation .btn.primary{color:var(--ink);background:#fff;border-color:transparent}
+footer#citation .btn.primary:hover{background:#e8e8ed}
+footer#citation .btn:focus-visible{outline-color:#bfcffa}
 html.halo dialog{border-radius:28px}
 
 @media (width<800px){
